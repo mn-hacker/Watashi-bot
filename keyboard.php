@@ -1293,6 +1293,9 @@ $keyboardtypepanel = json_encode([
             ['text' => "مرزنشین" , 'callback_data' => "typepanel#marzneshin"]
         ],
         [
+            ['text' => "واتاشی", 'callback_data' => "typepanel#watashi"]
+        ],
+        [
             ['text' => 'ثنایی تک پورت', 'callback_data' => 'typepanel#x-ui_single'],
             ['text' => 'علیرضا تک پورت' , 'callback_data' => 'typepanel#alireza_single']
         ],

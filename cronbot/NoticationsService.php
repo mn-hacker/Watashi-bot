@@ -53,7 +53,7 @@ class ServiceMonitor
             }
             if ($this->status_cron['remove']) $this->shouldRemoveService($data['invoice'], $data['user'], $data['userData'], $invoice['username']);
             if ($this->status_cron['remove_volume']) $this->shouldRemoveServiceـvolume($data['invoice'], $data['user'], $data['userData'], $invoice['username']);
-            if ($data['panel']['inboundstatus'] == "oninbounddisable" && $data['panel']['type'] == "marzban") $this->active_inbound_expire($data['invoice'],  $data['userData'], $data['panel']);
+            if ($data['panel']['inboundstatus'] == "oninbounddisable" && in_array($data['panel']['type'], ["marzban", "watashi"])) $this->active_inbound_expire($data['invoice'],  $data['userData'], $data['panel']);
         }
     }
 
@@ -142,7 +142,7 @@ class ServiceMonitor
     {
         if (!in_array($userData['status'], ['limited', 'expired'])) return false;
         $panel = select("marzban_panel", "*", "name_panel", $invoice['Service_location'], "select");
-        if ($panel['type'] != "marzban") return;
+        if (!in_array($panel['type'], ["marzban", "watashi"])) return;
         if ($userData['data_limit_reset'] != "no_reset") return;
         if ($userData['status'] == "Unsuccessful") return;
         if (in_array($userData['status'], ['Unknown', 'active', 'on_hold', 'disabled', 'expired'])) return;

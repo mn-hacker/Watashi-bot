@@ -358,7 +358,7 @@ switch ($data['actions'] ?? '') {
             sendJsonResponse(false, "panel not found", [], 200);
         }
         $panel = select("marzban_panel", "*", 'name_panel', $panel['Location'], "select");
-        if ($panel['type'] == "marzban") {
+        if (in_array($panel['type'], ["marzban", "watashi"])) {
             $DataUserOut = getuser($data['input'], $panel['name_panel']);
             if (!empty($DataUserOut['error']))
                 sendJsonResponse(false, $DataUserOut['error'], [], 200);

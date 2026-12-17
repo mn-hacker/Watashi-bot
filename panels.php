@@ -60,7 +60,7 @@ class ManagePanel
         $expire = $Data_Config['expire'];
         $data_limit = $Data_Config['data_limit'];
         $note = "{$Data_Config['from_id']} | {$Data_Config['username']} | {$Data_Config['type']}";
-        if ($Get_Data_Panel['type'] == "marzban") {
+        if (in_array($Get_Data_Panel['type'], ["marzban", "watashi"])) {
             //create user
             $ConnectToPanel = adduser($Get_Data_Panel['name_panel'], $data_limit, $usernameC, $expire, $note, $Get_Data_Product['data_limit_reset'], $Get_Data_Product['name_product']);
             if (!empty($ConnectToPanel['status']) && $ConnectToPanel['status'] == 500) {
@@ -84,7 +84,7 @@ class ManagePanel
                     $Output['msg'] = '';
                 }
             } else {
-                if (!preg_match('/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?((\/[^\s\/]+)+)?$/', $data_Output['subscription_url'])) {
+                if (!preg_match('/^(https?:\/\/)?(([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}|\[[0-9a-fA-F:]+\]|[0-9]{1,3}(\.[0-9]{1,3}){3})(:\d+)?((\/[^\s\/]+)+)?$/', $data_Output['subscription_url'])) {
                     $data_Output['subscription_url'] = $Get_Data_Panel['url_panel'] . "/" . ltrim($data_Output['subscription_url'], "/");
                 }
                 if ($new_marzban) {
@@ -126,7 +126,7 @@ class ManagePanel
                     $Output['msg'] = '';
                 }
             } else {
-                if (!preg_match('/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?((\/[^\s\/]+)+)?$/', $data_Output['subscription_url'])) {
+                if (!preg_match('/^(https?:\/\/)?(([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}|\[[0-9a-fA-F:]+\]|[0-9]{1,3}(\.[0-9]{1,3}){3})(:\d+)?((\/[^\s\/]+)+)?$/', $data_Output['subscription_url'])) {
                     $data_Output['subscription_url'] = $Get_Data_Panel['url_panel'] . "/" . ltrim($data_Output['subscription_url'], "/");
                 }
                 $data_Output['links'] = outputlunk($data_Output['subscription_url']);
@@ -448,7 +448,7 @@ class ManagePanel
         } else {
             $inoice = false;
         }
-        if ($Get_Data_Panel['type'] == "marzban") {
+        if (in_array($Get_Data_Panel['type'], ["marzban", "watashi"])) {
             $UsernameData = getuser($username, $Get_Data_Panel['name_panel']);
             if (!empty($UsernameData['error'])) {
                 $Output = array(
@@ -468,7 +468,7 @@ class ManagePanel
                         'msg' => $UsernameData['detail']
                     );
                 }
-                if (!preg_match('/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?((\/[^\s\/]+)+)?$/', $UsernameData['subscription_url'])) {
+                if (!preg_match('/^(https?:\/\/)?(([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}|\[[0-9a-fA-F:]+\]|[0-9]{1,3}(\.[0-9]{1,3}){3})(:\d+)?((\/[^\s\/]+)+)?$/', $UsernameData['subscription_url'])) {
                     $UsernameData['subscription_url'] = $Get_Data_Panel['url_panel'] . "/" . ltrim($UsernameData['subscription_url'], "/");
                 }
                 if ($new_marzban) {
@@ -545,7 +545,7 @@ class ManagePanel
                         'msg' => "Unsuccessful"
                     );
                 } else {
-                    if (!preg_match('/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?((\/[^\s\/]+)+)?$/', $UsernameData['subscription_url'])) {
+                    if (!preg_match('/^(https?:\/\/)?(([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}|\[[0-9a-fA-F:]+\]|[0-9]{1,3}(\.[0-9]{1,3}){3})(:\d+)?((\/[^\s\/]+)+)?$/', $UsernameData['subscription_url'])) {
                         $UsernameData['subscription_url'] = $Get_Data_Panel['url_panel'] . "/" . ltrim($UsernameData['subscription_url'], "/");
                     }
                     $UsernameData['status'] = "active";
@@ -1003,7 +1003,7 @@ class ManagePanel
         $Output = array();
         $ManagePanel = new ManagePanel();
         $Get_Data_Panel = select("marzban_panel", "*", "name_panel", $name_panel, "select");
-        if ($Get_Data_Panel['type'] == "marzban") {
+        if (in_array($Get_Data_Panel['type'], ["marzban", "watashi"])) {
             $revoke_sub = revoke_sub($username, $name_panel);
             if (isset($revoke_sub['detail']) && $revoke_sub['detail']) {
                 $Output = array(
@@ -1013,7 +1013,7 @@ class ManagePanel
             } else {
                 $config = new ManagePanel();
                 $Data_User = $config->DataUser($name_panel, $username);
-                if (!preg_match('/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?((\/[^\s\/]+)+)?$/', $Data_User['subscription_url'])) {
+                if (!preg_match('/^(https?:\/\/)?(([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}|\[[0-9a-fA-F:]+\]|[0-9]{1,3}(\.[0-9]{1,3}){3})(:\d+)?((\/[^\s\/]+)+)?$/', $Data_User['subscription_url'])) {
                     $Data_User['subscription_url'] = $Get_Data_Panel['url_panel'] . "/" . ltrim($Data_User['subscription_url'], "/");
                 }
                 $Output = array(
@@ -1203,7 +1203,7 @@ class ManagePanel
     {
         $Output = array();
         $Get_Data_Panel = select("marzban_panel", "*", "name_panel", $name_panel, "select");
-        if ($Get_Data_Panel['type'] == "marzban") {
+        if (in_array($Get_Data_Panel['type'], ["marzban", "watashi"])) {
             $UsernameData = removeuser($Get_Data_Panel['name_panel'], $username);
             if (!empty($UsernameData['status']) && $UsernameData['status'] != 200) {
                 return array(
@@ -1358,7 +1358,7 @@ class ManagePanel
         global $new_marzban;
         $Output = array();
         $Get_Data_Panel = select("marzban_panel", "*", "name_panel", $name_panel, "select");
-        if ($Get_Data_Panel['type'] == "marzban") {
+        if (in_array($Get_Data_Panel['type'], ["marzban", "watashi"])) {
             if ($new_marzban) {
                 $result = getuser($username, $name_panel);
                 $result = json_decode($result['body'], true);
@@ -1639,7 +1639,7 @@ class ManagePanel
             );
             return;
         }
-        if ($Get_Data_Panel['type'] == "marzban") {
+        if (in_array($Get_Data_Panel['type'], ["marzban", "watashi"])) {
             if ($DataUserOut['status'] == "active") {
                 $status = "disabled";
             } else {
@@ -1731,7 +1731,7 @@ class ManagePanel
                 'msg' => 'data not found'
             );
         }
-        if ($panel['type'] == "marzban") {
+        if (in_array($panel['type'], ["marzban", "watashi"])) {
             $reset = ResetUserDataUsage($username, $panel['name_panel']);
             if (!empty($reset['status']) && $reset['status'] != 200) {
                 return array(
@@ -1953,7 +1953,7 @@ class ManagePanel
             $data_limit_last = $data_limit_last < 0 ? 0 : $data_limit_last;
             $data_limit_new = $data_limit_new + $data_limit_last;
         }
-        if ($panel['type'] == "marzban") {
+        if (in_array($panel['type'], ["marzban", "watashi"])) {
             $data = array(
                 'data_limit' => $data_limit_new,
                 'expire' => $time_new,
@@ -2141,7 +2141,7 @@ class ManagePanel
         }
         update("invoice", 'uuid', null, "username", $username_account);
         update("invoice", 'Status', "active", "username", $username_account);
-        if ($panel['type'] == "marzban") {
+        if (in_array($panel['type'], ["marzban", "watashi"])) {
             $data = array(
                 'data_limit' => $new_limit,
                 'inbounds' => $inbounds,
@@ -2285,7 +2285,7 @@ class ManagePanel
         }
         update("invoice", 'uuid', null, "username", $username_account);
         update("invoice", 'Status', "active", "username", $username_account);
-        if ($panel['type'] == "marzban") {
+        if (in_array($panel['type'], ["marzban", "watashi"])) {
             $data = array(
                 'expire' => $new_limit,
                 'inbounds' => $inbounds,

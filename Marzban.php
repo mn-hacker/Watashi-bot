@@ -1,12 +1,17 @@
 <?php
 include('config.php');
 require_once 'request.php';
+require_once __DIR__ . '/Watashi.php';
 date_default_timezone_set('Asia/Tehran');
 #-----------------------------#
 function token_panel($code_panel,$verify = true){
     $panel = select("marzban_panel","*","code_panel",$code_panel,"select");
     if (!is_array($panel) || empty($panel)) {
         return ["error" => "Panel configuration not found for the provided code."];
+    }
+    $__watashi = watashi_dispatch(__FUNCTION__, $panel, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
     }
 
     $url_get_token = $panel['url_panel'].'/api/admin/token';
@@ -65,6 +70,10 @@ function findMarzbanPanelByName($location)
 function getuser($username_account,$location)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -87,6 +96,10 @@ function getuser($username_account,$location)
 function Get_Nodes($location)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -107,6 +120,10 @@ function Get_Nodes($location)
 function Get_usage_Nodes($location)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -127,6 +144,10 @@ function Get_usage_Nodes($location)
 function Get_Node($location,$Nodeid)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -148,6 +169,10 @@ function Get_Node($location,$Nodeid)
 function getusers($location,$status)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -177,6 +202,10 @@ function getusers($location,$status)
 function getinbounds($location)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -202,6 +231,10 @@ function getinbounds($location)
 function ResetUserDataUsage($username_account,$location)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -223,6 +256,10 @@ function ResetUserDataUsage($username_account,$location)
 function revoke_sub($username_account,$location)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -245,6 +282,10 @@ function adduser($location,$data_limit,$username_ac,$timestamp,$note ='',$data_l
 {
     global $pdo,$new_marzban;
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -368,6 +409,10 @@ function adduser($location,$data_limit,$username_ac,$timestamp,$note ='',$data_l
 //----------------------------------
 function Get_System_Stats($location){
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -393,6 +438,10 @@ function Get_System_Stats($location){
 function removeuser($location,$username)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -412,6 +461,10 @@ function removeuser($location,$username)
 }
 function removenode($location,$nodeid){
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -433,6 +486,10 @@ function removenode($location,$nodeid){
 function Modifyuser($location,$username,array $data)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -457,6 +514,10 @@ function Modifyuser($location,$username,array $data)
 function Modifyuser_node($location,$id_node,array $data)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -482,6 +543,10 @@ curl_close($ch);
 function hosts($location)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -506,6 +571,10 @@ curl_close($ch);
 function reconnect_node($location,$id_node)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }
@@ -527,6 +596,10 @@ function reconnect_node($location,$id_node)
 function get_list_update($location,$username)
 {
     $marzban_list_get = findMarzbanPanelByName($location);
+    $__watashi = watashi_dispatch(__FUNCTION__, $marzban_list_get, func_get_args());
+    if ($__watashi !== null) {
+        return $__watashi;
+    }
     if ($marzban_list_get === null) {
         return ["error" => "Panel configuration not found for the requested location."];
     }

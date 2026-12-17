@@ -371,7 +371,7 @@ switch ($data['actions'] ?? '') {
             sendJsonResponse(false, "product not found", [], 200);
         }
         $panel = select("marzban_panel", "*", 'name_panel', $product['Location'], "select");
-        if ($panel['type'] == "marzban") {
+        if (in_array($panel['type'], ["marzban", "watashi"])) {
             if ($new_marzban) {
                 $DataUserOut = getuser($data['input'], $panel['name_panel']);
                 if (!empty($DataUserOut['error']))

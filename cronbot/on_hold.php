@@ -9,7 +9,7 @@ $ManagePanel = new ManagePanel();
 
 $setting = select("setting", "*");
 // buy service 
-$stmt = $pdo->prepare("SELECT * FROM marzban_panel WHERE type = 'marzban'  ORDER BY RAND() LIMIT 25");
+$stmt = $pdo->prepare("SELECT * FROM marzban_panel WHERE type IN ('marzban', 'watashi')  ORDER BY RAND() LIMIT 25");
 $stmt->execute();
         while ($panel = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $users = getusers($panel['name_panel'],"on_hold")['users'];

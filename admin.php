@@ -1353,6 +1353,10 @@ $paycount
         savedata("save", "username", "null");
         savedata("save", "password", "null");
         return;
+    } elseif ($userdata['type'] == "watashi") {
+        sendmessage($from_id, "🔑 کلید API ادمین پنل واتاشی (UUID ادمین در بخش API پنل) را ارسال نمایید", $backadmin, 'HTML');
+        step('add_username_panel', $from_id);
+        return;
     } elseif ($userdata['type'] == "s_ui" || $userdata['type'] == "WGDashboard") {
         sendmessage($from_id, "📌 توکن را ارسال نمایید", $backadmin, 'HTML');
         step('add_password_panel', $from_id);
@@ -1362,9 +1366,16 @@ $paycount
     sendmessage($from_id, $textbotlang['Admin']['managepanel']['usernameset'], $backadmin, 'HTML');
     step('add_username_panel', $from_id);
 } elseif ($user['step'] == "add_username_panel") {
+    $userdata = json_decode($user['Processing_value'], true);
+    savedata("save", "username", $text);
+    if (($userdata['type'] ?? '') == "watashi") {
+        savedata("save", "password", "null");
+        sendmessage($from_id, $textbotlang['Admin']['managepanel']['getlimitedpanel'], $backadmin, 'HTML');
+        step('getlimitedpanel', $from_id);
+        return;
+    }
     sendmessage($from_id, $textbotlang['Admin']['managepanel']['getpassword'], $backadmin, 'HTML');
     step('add_password_panel', $from_id);
-    savedata("save", "username", $text);
 } elseif ($user['step'] == "add_password_panel") {
     sendmessage($from_id, $textbotlang['Admin']['managepanel']['getlimitedpanel'], $backadmin, 'HTML');
     step('getlimitedpanel', $from_id);
@@ -1471,6 +1482,8 @@ $paycount
         sendmessage($from_id, "❌ نکته :
 برای فعالسازی پنل باید به منوی مدیریت پنل  رفته و گزینه های 
 تنظیم شناسه اینباند و دامنه لینک ساب را حتما تنظیم نمایید در غیراینصورت کانفیگ ساخته نخواهد شد", null, 'HTML');
+    } elseif ($userdata['type'] == "watashi") {
+        sendmessage($from_id, "✅ پنل واتاشی اضافه شد. اتصال ربات به پنل از طریق API نسخه ۲ واتاشی برقرار است و آدرس لینک ساب به‌صورت خودکار از آدرس پنل ساخته می‌شود.", $keyboardadmin, 'HTML');
     } elseif ($userdata['type'] == "marzban") {
         sendmessage($from_id, "❌ نکته :
 برای فعالسازی پنل باید به منوی مدیریت پنل  رفته و گزینه های 
@@ -3813,7 +3826,7 @@ $caption";
         return;
     }
     $panelType = is_array($panel) ? ($panel['type'] ?? '') : '';
-    if ($panelType == "marzban" || $panelType == "marzneshin") {
+    if ($panelType == "marzban" || $panelType == "marzneshin" || $panelType == "watashi") {
         sendmessage($from_id, $textbotlang['Admin']['Product']['gettimereset'], $keyboardtimereset, 'HTML');
         step('getnote', $from_id);
         return;
@@ -4879,7 +4892,7 @@ $text_expie_agent
         sendmessage($from_id, $notFoundMessage, $json_list_marzban_panel, 'HTML');
         return;
     }
-    if ($marzban_list_get['type'] == "marzban") {
+    if (in_array($marzban_list_get['type'], ["marzban", "watashi"])) {
         $Check_token = token_panel($marzban_list_get['code_panel'], false);
         if (isset($Check_token['access_token'])) {
             $System_Stats = Get_System_Stats($text);
@@ -8772,7 +8785,7 @@ if ($datain == "settimecornremove" && $adminrulecheck['rule'] == "administrator"
 } elseif ($user['step'] == "getlocoption") {
     update("user", "Processing_value", $text, "id", $from_id);
     $typepanel = select("marzban_panel", "*", "name_panel", $text, "select")['type'];
-    if ($typepanel == "marzban") {
+    if ($typepanel == "marzban" || $typepanel == "watashi") {
         sendmessage($from_id, $textbotlang['users']['selectoption'], $optionathmarzban, 'HTML');
     } elseif ($typepanel == "x-ui_single") {
         sendmessage($from_id, $textbotlang['users']['selectoption'], $optionathx_ui, 'HTML');
@@ -11882,7 +11895,7 @@ if ($datain == "settimecornday" && $adminrulecheck['rule'] == "administrator") {
             ['text' => "⚙️ ارسال لینک اشتراک", 'callback_data' => "none"],
         ];
     }
-    if (in_array($panel['type'], ['marzban', "x-ui_single", "marzneshin"])) {
+    if (in_array($panel['type'], ['marzban', 'watashi', "x-ui_single", "marzneshin"])) {
         $Bot_Status['inline_keyboard'][] = [
             ['text' => $statusconnecton, 'callback_data' => "editpanel-connecton-{$panel['conecton']}-{$panel['code_panel']}"],
             ['text' => "📊 اولین اتصال", 'callback_data' => "none"],
@@ -11902,7 +11915,7 @@ if ($datain == "settimecornday" && $adminrulecheck['rule'] == "administrator") {
             ['text' => "💎 لینک ساب اختصاصی", 'callback_data' => "none"],
         ];
     }
-    if (in_array($panel['type'], ["marzban"])) {
+    if (in_array($panel['type'], ["marzban", "watashi"])) {
         $Bot_Status['inline_keyboard'][] = [
             ['text' => $inbocunddisable, 'callback_data' => "editpanel-inbocunddisable-{$panel['inboundstatus']}-{$panel['code_panel']}"],
             ['text' => "📍 اکانت غیرفعال", 'callback_data' => "none"],
@@ -12145,7 +12158,7 @@ if ($datain == "settimecornday" && $adminrulecheck['rule'] == "administrator") {
             ['text' => "⚙️ ارسال لینک اشتراک", 'callback_data' => "none"],
         ];
     }
-    if (in_array($panel['type'], ['marzban', "x-ui_single", "marzneshin"])) {
+    if (in_array($panel['type'], ['marzban', 'watashi', "x-ui_single", "marzneshin"])) {
         $Bot_Status['inline_keyboard'][] = [
             ['text' => $statusconnecton, 'callback_data' => "editpanel-connecton-{$panel['conecton']}-{$panel['code_panel']}"],
             ['text' => "📊 اولین اتصال", 'callback_data' => "none"],
@@ -12165,7 +12178,7 @@ if ($datain == "settimecornday" && $adminrulecheck['rule'] == "administrator") {
             ['text' => "💎 لینک ساب اختصاصی", 'callback_data' => "none"],
         ];
     }
-    if (in_array($panel['type'], ["marzban"])) {
+    if (in_array($panel['type'], ["marzban", "watashi"])) {
         $Bot_Status['inline_keyboard'][] = [
             ['text' => $inbocunddisable, 'callback_data' => "editpanel-inbocunddisable-{$panel['inboundstatus']}-{$panel['code_panel']}"],
             ['text' => "📍 اکانت غیرفعال", 'callback_data' => "none"],
